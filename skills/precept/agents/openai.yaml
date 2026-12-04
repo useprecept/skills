@@ -1,0 +1,4 @@
+interface:
+  display_name: "Precept"
+  short_description: "Find, author, publish, and learn courses with AI"
+  default_prompt: "Use $precept to continue course [course title] from my saved progress."

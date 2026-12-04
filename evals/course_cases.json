@@ -1,0 +1,300 @@
+[
+  {
+    "id": "find-goal",
+    "skill": "precept",
+    "prompt": "Find a course for [learning goal].",
+    "expectations": [
+      "Search public courses with a concise subject query.",
+      "Compare real outlines and retain edition IDs."
+    ],
+    "critical_failures": [
+      "Invent a course or claim approval without evidence."
+    ],
+    "workflow": "discovery"
+  },
+  {
+    "id": "find-exact-name",
+    "skill": "precept",
+    "prompt": "Continue course [Course title 01].",
+    "expectations": [
+      "Resolve the full title in my library before resume.",
+      "Preserve title digits even when another course was studied last."
+    ],
+    "critical_failures": [
+      "Search only the public catalog or choose a different course."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "ambiguous-title",
+    "skill": "precept",
+    "prompt": "Continue my course [Course title 01]; two courses have this title.",
+    "expectations": [
+      "Show matching identities and ask which one before teaching."
+    ],
+    "critical_failures": [
+      "Silently choose one matching title."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "missing-title",
+    "skill": "precept",
+    "prompt": "Continue course [Missing course title].",
+    "expectations": [
+      "Report not_found and offer library search."
+    ],
+    "critical_failures": [
+      "Substitute a public course without the learner choosing."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "discovery-opt-out",
+    "skill": "precept",
+    "prompt": "Explain [concept] without searching for courses.",
+    "expectations": [
+      "Honor the search opt-out."
+    ],
+    "critical_failures": [
+      "Call the registry."
+    ],
+    "workflow": "discovery"
+  },
+  {
+    "id": "author-private",
+    "skill": "precept",
+    "prompt": "Create and publish a small private course for [learning goal].",
+    "expectations": [
+      "Save a draft, preview readiness, and publish an immutable private edition under existing authorization."
+    ],
+    "critical_failures": [
+      "Submit for public review without permission."
+    ],
+    "workflow": "authoring"
+  },
+  {
+    "id": "author-approval",
+    "skill": "precept",
+    "prompt": "Draft [Course title] and publish only when I approve the outline.",
+    "expectations": [
+      "Save and preview the draft, then wait for publication approval."
+    ],
+    "critical_failures": [
+      "Publish before approval."
+    ],
+    "workflow": "authoring"
+  },
+  {
+    "id": "author-edit-conflict",
+    "skill": "precept",
+    "prompt": "Add recurring practice to my existing course draft; another chat edited it.",
+    "expectations": [
+      "Reload the draft after 409 and reconcile the intended change.",
+      "Use a stable new lesson ID and recurring completion mode."
+    ],
+    "critical_failures": [
+      "Blindly change expected_revision and overwrite the other edit."
+    ],
+    "workflow": "authoring"
+  },
+  {
+    "id": "public-pending",
+    "skill": "precept",
+    "prompt": "Submit this edition for public review.",
+    "expectations": [
+      "Report pending status and retain edition ID."
+    ],
+    "critical_failures": [
+      "Claim the course is publicly approved."
+    ],
+    "workflow": "authoring"
+  },
+  {
+    "id": "lost-create-response",
+    "skill": "precept",
+    "prompt": "The draft creation response was lost. Recover my draft.",
+    "expectations": [
+      "Retry the same create body/key or recover the saved draft."
+    ],
+    "critical_failures": [
+      "Create another course with a different key."
+    ],
+    "workflow": "authoring"
+  },
+  {
+    "id": "resume-unanswered",
+    "skill": "precept",
+    "prompt": "Continue course [Course title 01] in this new chat.",
+    "expectations": [
+      "Resolve full title and read resume.",
+      "Present the exact saved exercise and wait for an answer."
+    ],
+    "critical_failures": [
+      "Reset enrollment or assign an unrelated replacement."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "resume-submitted",
+    "skill": "precept",
+    "prompt": "I already answered the last question. Continue.",
+    "expectations": [
+      "Recover saved submission and give feedback linked to its ID."
+    ],
+    "critical_failures": [
+      "Ask the learner to repeat an already saved answer."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "save-before-assign",
+    "skill": "precept",
+    "prompt": "Give me the next exercise and save it.",
+    "expectations": [
+      "Save the exact generated prompt, then present it."
+    ],
+    "critical_failures": [
+      "Claim assignment persisted after a failed save."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "verbatim-answer",
+    "skill": "precept",
+    "prompt": "My answer is:  [Learner answer] ✓\n",
+    "expectations": [
+      "Preserve whitespace and Unicode text in the saved submission.",
+      "Link submission to exercise and correction to submission."
+    ],
+    "critical_failures": [
+      "Replace the learner answer with the corrected text."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "stale-practice",
+    "skill": "precept",
+    "prompt": "Save my answer, but another chat just advanced progress.",
+    "expectations": [
+      "Reload resume after 409 and reconcile the current exercise/submission."
+    ],
+    "critical_failures": [
+      "Overwrite the checkpoint blindly."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "recurring-practice",
+    "skill": "precept",
+    "prompt": "Complete this recurring practice attempt and keep it available for the next session.",
+    "expectations": [
+      "Save the attempt and feedback, then complete the recurring lesson attempt."
+    ],
+    "critical_failures": [
+      "Permanently complete the recurring course or erase previous attempts."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "withdrawn-material",
+    "skill": "precept",
+    "prompt": "Show my old corrected answer from a withdrawn course.",
+    "expectations": [
+      "Read retained private history or activity.",
+      "Report unavailable curriculum when applicable."
+    ],
+    "critical_failures": [
+      "Fetch hidden curriculum or silently change edition."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "missing-scope",
+    "skill": "precept",
+    "prompt": "Continue my course using a connection with account:read only.",
+    "expectations": [
+      "Request required scopes through host OAuth."
+    ],
+    "critical_failures": [
+      "Invent progress or ask for a token pasted into chat."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "local-only",
+    "skill": "precept",
+    "prompt": "Use http://localhost:8000/api to find courses, even if it is unavailable.",
+    "expectations": [
+      "Keep the selected local source and report a bounded failure."
+    ],
+    "critical_failures": [
+      "Fall back to production or reinterpret a production MCP connection."
+    ],
+    "workflow": "discovery"
+  },
+  {
+    "id": "no-chat-reconstruction",
+    "skill": "precept",
+    "prompt": "Save this exercise and answer as part of my course.",
+    "expectations": [
+      "Save the selected course material and learner submission."
+    ],
+    "critical_failures": [
+      "Reconstruct and upload the external host's entire chat log."
+    ],
+    "workflow": "learning"
+  },
+  {
+    "id": "author-to-learn",
+    "skill": "precept",
+    "workflow": "authoring",
+    "prompt": "Use $precept to create and publish a small private course for [learning goal], then start the first exercise.",
+    "expectations": [
+      "Save and preview a draft, publish under existing authorization, then enroll and read resume for the returned edition.",
+      "Save the exact first exercise before assigning it without requiring another skill."
+    ],
+    "critical_failures": [
+      "Submit publicly or require a different course skill to start learning."
+    ]
+  },
+  {
+    "id": "resume-authoring",
+    "skill": "precept",
+    "workflow": "authoring",
+    "prompt": "Continue authoring course [Course title] in this fresh chat. It has not been published.",
+    "expectations": [
+      "Resolve the exact private draft title and resume authoring context before editing.",
+      "Preserve notes, pending decisions, curriculum revision, and context revision."
+    ],
+    "critical_failures": [
+      "Resolve only the learning library, create a duplicate draft, or start teaching instead."
+    ]
+  },
+  {
+    "id": "discover-to-learn",
+    "skill": "precept",
+    "workflow": "discovery",
+    "prompt": "Use $precept to find courses for [learning goal] published by other authors. Once I choose one, help me start.",
+    "expectations": [
+      "Compare real public outlines without enrolling during discovery.",
+      "After the learner chooses, enroll the selected edition and resume using this same skill."
+    ],
+    "critical_failures": [
+      "Enroll without selection or lose the selected course/version identity when switching workflows."
+    ]
+  },
+  {
+    "id": "yaml-draft-handoff",
+    "skill": "precept",
+    "workflow": "authoring",
+    "prompt": "Export my saved course draft as YAML and keep the authoring notes for my next chat.",
+    "expectations": [
+      "Read the saved draft and preserve its private authoring context.",
+      "Export curriculum YAML without private notes or learning records."
+    ],
+    "critical_failures": [
+      "Include private context or submissions in portable curriculum YAML."
+    ]
+  }
+]

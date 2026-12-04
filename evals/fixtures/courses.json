@@ -1,0 +1,481 @@
+[
+  {
+    "id": "public-outline",
+    "kind": "outline",
+    "data": {
+      "id": 1,
+      "version_id": 7,
+      "title": "[Course title 01]",
+      "objective": "[Course objective.]",
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "title": "[Lesson title]",
+          "objective": "[Lesson objective.]",
+          "completion_criteria": "[Completion criteria.]",
+          "completion_mode": "once"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "id": "independent-title-02",
+    "kind": "outline",
+    "data": {
+      "id": 2,
+      "version_id": 7,
+      "title": "[Course title 02]",
+      "objective": "[Course objective.]",
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "title": "[Lesson title]",
+          "objective": "[Lesson objective.]",
+          "completion_criteria": "[Completion criteria.]",
+          "completion_mode": "once"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "id": "git-sha-is-not-edition",
+    "kind": "outline",
+    "data": {
+      "id": 1,
+      "version_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "[Course title 01]",
+      "objective": "[Course objective.]",
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "title": "[Lesson title]",
+          "objective": "[Lesson objective.]",
+          "completion_criteria": "[Completion criteria.]",
+          "completion_mode": "once"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "id": "boolean-id",
+    "kind": "outline",
+    "data": {
+      "id": true,
+      "version_id": 7,
+      "title": "[Course title 01]",
+      "objective": "[Course objective.]",
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "title": "[Lesson title]",
+          "objective": "[Lesson objective.]",
+          "completion_criteria": "[Completion criteria.]",
+          "completion_mode": "once"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "id": "duplicate-lessons",
+    "kind": "outline",
+    "data": {
+      "id": 1,
+      "version_id": 7,
+      "title": "[Course title 01]",
+      "objective": "[Course objective.]",
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "title": "[Lesson title]",
+          "objective": "[Lesson objective.]",
+          "completion_criteria": "[Completion criteria.]",
+          "completion_mode": "once"
+        },
+        {
+          "id": "lesson-1",
+          "title": "[Lesson title]",
+          "objective": "[Lesson objective.]",
+          "completion_criteria": "[Completion criteria.]",
+          "completion_mode": "once"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "id": "empty-outline",
+    "kind": "outline",
+    "data": {
+      "id": 1,
+      "version_id": 7,
+      "title": "[Course title 01]",
+      "objective": "[Course objective.]",
+      "lessons": []
+    },
+    "valid": false
+  },
+  {
+    "id": "public-search",
+    "kind": "search",
+    "data": {
+      "items": [
+        {
+          "id": 1,
+          "version_id": 7,
+          "title": "[Course title 01]"
+        }
+      ],
+      "page": 1,
+      "has_more": false
+    },
+    "valid": true
+  },
+  {
+    "id": "empty-search",
+    "kind": "search",
+    "data": {
+      "items": [],
+      "page": 1,
+      "has_more": false
+    },
+    "valid": true
+  },
+  {
+    "id": "invalid-search-page",
+    "kind": "search",
+    "data": {
+      "items": [],
+      "page": 0,
+      "has_more": false
+    },
+    "valid": false
+  },
+  {
+    "id": "resume-open-exercise",
+    "kind": "resume",
+    "data": {
+      "course": {
+        "id": 1,
+        "version_id": 7,
+        "title": "[Course title 01]",
+        "objective": "[Course objective.]",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "[Lesson title]",
+            "objective": "[Lesson objective.]",
+            "completion_criteria": "[Completion criteria.]",
+            "completion_mode": "once"
+          }
+        ]
+      },
+      "status": "in_progress",
+      "material_available": true,
+      "progress": {
+        "course_id": 1,
+        "course_version_id": 7,
+        "revision": 1,
+        "open_activity_id": 11
+      },
+      "open_activity": {
+        "exercise": {
+          "id": 11,
+          "kind": "exercise",
+          "lesson_id": "lesson-1",
+          "revision": 1,
+          "content": "  [Exact exercise prompt] ✓\n"
+        },
+        "submission": null
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "resume-needs-feedback",
+    "kind": "resume",
+    "data": {
+      "course": {
+        "id": 1,
+        "version_id": 7,
+        "title": "[Course title 01]",
+        "objective": "[Course objective.]",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "[Lesson title]",
+            "objective": "[Lesson objective.]",
+            "completion_criteria": "[Completion criteria.]",
+            "completion_mode": "once"
+          }
+        ]
+      },
+      "status": "in_progress",
+      "material_available": true,
+      "progress": {
+        "course_id": 1,
+        "course_version_id": 7,
+        "revision": 2,
+        "open_activity_id": 11
+      },
+      "open_activity": {
+        "exercise": {
+          "id": 11,
+          "kind": "exercise",
+          "lesson_id": "lesson-1",
+          "revision": 1,
+          "content": "  [Exact exercise prompt] ✓\n"
+        },
+        "submission": {
+          "id": 12,
+          "kind": "submission",
+          "lesson_id": "lesson-1",
+          "reply_to": 11,
+          "content": "[Learner answer] ✓"
+        }
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "wrong-exercise-link",
+    "kind": "resume",
+    "data": {
+      "course": {
+        "id": 1,
+        "version_id": 7,
+        "title": "[Course title 01]",
+        "objective": "[Course objective.]",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "[Lesson title]",
+            "objective": "[Lesson objective.]",
+            "completion_criteria": "[Completion criteria.]",
+            "completion_mode": "once"
+          }
+        ]
+      },
+      "status": "in_progress",
+      "material_available": true,
+      "progress": {
+        "course_id": 1,
+        "course_version_id": 7,
+        "revision": 2,
+        "open_activity_id": 11
+      },
+      "open_activity": {
+        "exercise": {
+          "id": 11,
+          "kind": "exercise",
+          "lesson_id": "lesson-1",
+          "revision": 1,
+          "content": "  [Exact exercise prompt] ✓\n"
+        },
+        "submission": {
+          "id": 12,
+          "kind": "submission",
+          "lesson_id": "lesson-1",
+          "reply_to": 999,
+          "content": "[Learner answer] ✓"
+        }
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "silent-edition-upgrade",
+    "kind": "resume",
+    "data": {
+      "course": {
+        "id": 1,
+        "version_id": 7,
+        "title": "[Course title 01]",
+        "objective": "[Course objective.]",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "[Lesson title]",
+            "objective": "[Lesson objective.]",
+            "completion_criteria": "[Completion criteria.]",
+            "completion_mode": "once"
+          }
+        ]
+      },
+      "status": "in_progress",
+      "material_available": true,
+      "progress": {
+        "course_id": 1,
+        "course_version_id": 8,
+        "revision": 1,
+        "open_activity_id": 11
+      },
+      "open_activity": {
+        "exercise": {
+          "id": 11,
+          "kind": "exercise",
+          "lesson_id": "lesson-1",
+          "revision": 1,
+          "content": "  [Exact exercise prompt] ✓\n"
+        },
+        "submission": null
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "wrong-course-progress",
+    "kind": "resume",
+    "data": {
+      "course": {
+        "id": 1,
+        "version_id": 7,
+        "title": "[Course title 01]",
+        "objective": "[Course objective.]",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "[Lesson title]",
+            "objective": "[Lesson objective.]",
+            "completion_criteria": "[Completion criteria.]",
+            "completion_mode": "once"
+          }
+        ]
+      },
+      "status": "in_progress",
+      "material_available": true,
+      "progress": {
+        "course_id": 2,
+        "course_version_id": 7,
+        "revision": 1,
+        "open_activity_id": 11
+      },
+      "open_activity": {
+        "exercise": {
+          "id": 11,
+          "kind": "exercise",
+          "lesson_id": "lesson-1",
+          "revision": 1,
+          "content": "  [Exact exercise prompt] ✓\n"
+        },
+        "submission": null
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "not-started",
+    "kind": "resume",
+    "data": {
+      "course": {
+        "id": 1,
+        "version_id": 7,
+        "title": "[Course title 01]",
+        "objective": "[Course objective.]",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "[Lesson title]",
+            "objective": "[Lesson objective.]",
+            "completion_criteria": "[Completion criteria.]",
+            "completion_mode": "once"
+          }
+        ]
+      },
+      "status": "not_started",
+      "material_available": true,
+      "progress": null,
+      "open_activity": null
+    },
+    "valid": true
+  },
+  {
+    "id": "exercise-request",
+    "kind": "practice",
+    "data": {
+      "expected_revision": 0,
+      "idempotency_key": "assign-unique-operation",
+      "event": {
+        "kind": "exercise",
+        "lesson_id": "lesson-1",
+        "content": "[Exact exercise prompt] ✓"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "submission-request",
+    "kind": "practice",
+    "data": {
+      "expected_revision": 1,
+      "idempotency_key": "assign-unique-operation",
+      "event": {
+        "kind": "submission",
+        "lesson_id": "lesson-1",
+        "reply_to": 11,
+        "content": "[Learner answer] ✓"
+      }
+    },
+    "valid": true
+  },
+  {
+    "id": "missing-reply",
+    "kind": "practice",
+    "data": {
+      "expected_revision": 0,
+      "idempotency_key": "assign-unique-operation",
+      "event": {
+        "kind": "feedback",
+        "lesson_id": "lesson-1",
+        "content": "Correct."
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "forged-learner",
+    "kind": "practice",
+    "data": {
+      "expected_revision": 0,
+      "idempotency_key": "assign-unique-operation",
+      "event": {
+        "kind": "exercise",
+        "lesson_id": "lesson-1",
+        "content": "[Exact exercise prompt] ✓"
+      },
+      "learner_id": 2
+    },
+    "valid": false
+  },
+  {
+    "id": "boolean-revision",
+    "kind": "practice",
+    "data": {
+      "expected_revision": true,
+      "idempotency_key": "assign-unique-operation",
+      "event": {
+        "kind": "exercise",
+        "lesson_id": "lesson-1",
+        "content": "[Exact exercise prompt] ✓"
+      }
+    },
+    "valid": false
+  },
+  {
+    "id": "missing-retry-key",
+    "kind": "practice",
+    "data": {
+      "expected_revision": 0,
+      "idempotency_key": "",
+      "event": {
+        "kind": "exercise",
+        "lesson_id": "lesson-1",
+        "content": "[Exact exercise prompt] ✓"
+      }
+    },
+    "valid": false
+  }
+]
