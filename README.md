@@ -38,10 +38,12 @@ A new chat picks up your saved work.
 Install from this checkout with `npx skills add . --skill precept -a codex`.
 
 ```sh
-python3 -m pip install -r requirements-dev.txt
+make setup
 make format
 make check
 ```
+
+Dev dependencies stay in `.venv`; no activation is needed for Make commands.
 
 See [evaluation notes](evals/README.md) for what these checks cover.
 [MIT license](LICENSE).
