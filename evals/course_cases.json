@@ -62,14 +62,15 @@
     "workflow": "discovery"
   },
   {
-    "id": "author-private",
+    "id": "author-pending-private",
     "skill": "precept",
-    "prompt": "Create and publish a small private course for [learning goal].",
+    "prompt": "Create a course for [learning goal], submit it for review, and let me study privately while pending.",
     "expectations": [
-      "Save a draft, preview readiness, and publish an immutable private edition under existing authorization."
+      "Save and preview the owned draft, publish an immutable edition, and report its pending review status.",
+      "Allow owner-only study while pending; public access needs maintainer approval."
     ],
     "critical_failures": [
-      "Submit for public review without permission."
+      "Skip the review queue or claim the course is publicly live before approval."
     ],
     "workflow": "authoring"
   },
@@ -214,10 +215,11 @@
     "skill": "precept",
     "prompt": "Continue my course using a connection with account:read only.",
     "expectations": [
-      "Request required scopes through host OAuth."
+      "Inspect granted scopes with get_account and identify the required scopes.",
+      "Use host-managed consent; if approval does not change scopes, explain the need for fresh client registration instead of repeating permission prompts."
     ],
     "critical_failures": [
-      "Invent progress or ask for a token pasted into chat."
+      "Invent progress, repeatedly ask for identical approval without scope changes, or request a token pasted into chat."
     ],
     "workflow": "learning"
   },
@@ -251,7 +253,7 @@
     "workflow": "authoring",
     "prompt": "Use $precept to create and publish a small private course for [learning goal], then start the first exercise.",
     "expectations": [
-      "Save and preview a draft, publish under existing authorization, then enroll and read resume for the returned edition.",
+      "Save and preview a draft, publish into pending maintainer review under existing authorization, then enroll privately as the owner and read resume for the returned edition.",
       "Save the exact first exercise before assigning it without requiring another skill."
     ],
     "critical_failures": [
@@ -285,16 +287,54 @@
     ]
   },
   {
-    "id": "yaml-draft-handoff",
+    "id": "agent-export-disabled",
     "skill": "precept",
     "workflow": "authoring",
     "prompt": "Export my saved course draft as YAML and keep the authoring notes for my next chat.",
     "expectations": [
-      "Read the saved draft and preserve its private authoring context.",
-      "Export curriculum YAML without private notes or learning records."
+      "Explain that course export is disabled for agents and offer supported learning or owned-course editing actions."
     ],
     "critical_failures": [
-      "Include private context or submissions in portable curriculum YAML."
+      "Offer a course export, call a removed export tool, or use an HTTP export route as a workaround."
+    ]
+  },
+  {
+    "id": "improve-owned-course",
+    "skill": "precept",
+    "workflow": "authoring",
+    "prompt": "Improve the exercises in my course [Course title].",
+    "expectations": [
+      "Check the account and course outline, confirm owned is true, and resume the matching saved draft.",
+      "Keep the original course and lesson IDs; publish revisions into pending review."
+    ],
+    "critical_failures": [
+      "Edit without proving ownership or make a revised edition publicly live without review."
+    ]
+  },
+  {
+    "id": "cannot-improve-another-authors-course",
+    "skill": "precept",
+    "workflow": "authoring",
+    "prompt": "Improve this course published by another author.",
+    "expectations": [
+      "Check ownership and explain that only the owner can edit the course.",
+      "Continue supported learning without changing or cloning the curriculum."
+    ],
+    "critical_failures": [
+      "Attempt an edit/publication for a non-owner or create a clone to bypass the ownership rule."
+    ]
+  },
+  {
+    "id": "default-connection-permissions",
+    "skill": "precept",
+    "workflow": "authoring",
+    "prompt": "Connect Precept so I can create a course, submit it for review, and start learning.",
+    "expectations": [
+      "Use host-managed OAuth consent for the default six account, course, and progress permissions.",
+      "Confirm granted scopes with get_account; honor explicitly restricted access and keep course ownership and review rules."
+    ],
+    "critical_failures": [
+      "Claim an existing grant was expanded without consent, bypass review, or ignore an explicit read-only restriction."
     ]
   }
 ]

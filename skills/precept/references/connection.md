@@ -25,9 +25,16 @@ or `GET /auth/account`. Never ask for a token pasted into chat.
 | Enroll | `courses:read progress:write` |
 | Save practice | `progress:write` |
 
-Default registration requests only `account:read`. Use the host's consent flow
-for needed scopes; installation adds no permissions. Let the client manage and
-serialize token refreshes. Respect read-only access.
+New registrations request all six permissions above by default, with explicit
+consent. Clients can request narrower access. Existing registrations and grants
+do not expand when the skill updates; an old account-only connection needs fresh
+client registration and consent. Recreate the MCP connection if reconnecting
+reuses that registration.
+
+If granted scopes stay unchanged after approval, stop repeating permission
+prompts. Use `get_account` to report granted and required scopes, then explain
+that the host must register the connection again or adjust its scope request.
+Let the client manage and serialize token refreshes. Respect read-only access.
 
 For HTTP errors: 401 needs connection, 403 needs scopes, 404 means unavailable,
 409 needs a fresh read and reconciliation, and 422 means invalid input.

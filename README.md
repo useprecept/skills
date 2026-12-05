@@ -25,12 +25,14 @@ Replace the brackets with your own goal or saved course title:
 
 ```text
 Use $precept to find courses for [learning goal].
-Use $precept to create a private course for [learning goal].
+Use $precept to create a course for [learning goal] and submit it for review.
 Use $precept to continue course [course title].
 Use $precept to continue authoring course [course title].
 ```
 
-Public courses share lessons. Your progress, answers, and notes stay private.
+Only owners can improve their courses. Published editions await maintainer review;
+owners can study privately while pending. Agent export is disabled.
+Your progress, answers, and notes stay private.
 A new chat picks up your saved work.
 
 ## Development

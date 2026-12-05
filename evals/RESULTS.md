@@ -7,6 +7,6 @@ Updated 5 December 2026.
 | Skill package and links | Passed |
 | Skill Creator validation | Passed |
 | Course contract fixtures | 21 passed |
-| Workflow scenario definitions | 24 valid |
+| Workflow scenario definitions | 27 valid |
 
 Agent behavior and hosted account connection have not been evaluated.

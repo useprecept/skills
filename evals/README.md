@@ -2,7 +2,7 @@
 
 Run `make check` from the repository root.
 
-It checks Python lint/formatting, the skill package, links, examples, 21 contract fixtures, and 24
+It checks Python lint/formatting, the skill package, links, examples, 21 contract fixtures, and 27
 workflow scenarios. It does not run an agent.
 
 For a behavior evaluation, use a fresh agent session and a test account. Give
