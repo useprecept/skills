@@ -2,11 +2,11 @@
 name: precept
 description: >-
   Find, create, publish, and study Precept courses. Use for course discovery,
-  YAML authoring, draft handoffs, practice, and saved progress across AI chats.
+  YAML authoring, draft handoffs, practice, saved progress, and website sign-in from a connected chat.
   Skip unrelated questions and requests that opt out of Precept.
 license: MIT
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
 ---
 
 # Precept
@@ -18,6 +18,7 @@ Use the [connection guide](references/connection.md) to choose a service or
 connect an account. Read only the workflows needed for the request:
 
 | Task | Guide |
+| Sign in to the website with a browser code | [Connection](references/connection.md#website-sign-in) |
 | --- | --- |
 | Find or compare courses | [Discovery](references/discovery.md) |
 | Create, edit, resume a draft, or publish | [Authoring](references/authoring.md) |
